@@ -1,176 +1,285 @@
 # ML Lab – Viva Questions
 
-Short answers you can say directly. Basics first, then practical-wise.
+Written for someone starting from zero.
+Each answer = **what to say** (bold line) + a simple explanation/example so you actually understand it.
 
 ---
 
 ## Part A – Basics (asked in almost every viva)
 
 **1. What is Machine Learning?**
-A branch of AI where a computer learns patterns from data and makes predictions without being explicitly programmed for every rule.
+**The computer learns patterns from past data and uses them to predict new things.**
+Like a student who solves many past papers and then guesses answers for new questions – no one writes rules for every case, the computer figures them out from examples.
 
 **2. Difference between AI, ML and Data Science?**
-AI is the broad idea of machines acting intelligently. ML is a part of AI that learns from data. Data Science is about extracting insights from data using statistics, ML and visualization.
+**AI is the big goal (smart machines), ML is one way to get there (learning from data), Data Science is using data to find answers.**
+Think of circles: AI is the biggest circle, ML sits inside it. Data Science overlaps both – it uses statistics, ML and graphs to understand data.
 
 **3. Types of Machine Learning?**
-Supervised (labelled data – regression, classification), Unsupervised (no labels – clustering), Semi-supervised (few labels) and Reinforcement learning (learning by reward).
+**Supervised, Unsupervised, Semi-supervised and Reinforcement learning.**
+- Supervised – learn with answers given (like practice questions with an answer key).
+- Unsupervised – no answers, find groups yourself (like sorting a mixed box of buttons by look).
+- Semi-supervised – only a few answers given.
+- Reinforcement – learn by reward and punishment (like training a dog).
 
-**4. Supervised vs Unsupervised learning?**
-Supervised has input with known output (target). Unsupervised has only input; the model finds groups or patterns itself.
+**4. Supervised vs Unsupervised?**
+**Supervised data has the correct output (label); unsupervised data doesn't.**
+Supervised: "here are emails marked spam/not spam, learn it." Unsupervised: "here are customers, group the similar ones."
 
 **5. Regression vs Classification?**
-Regression predicts a continuous value (price, marks). Classification predicts a category (spam / not spam).
+**Regression predicts a number, Classification predicts a category.**
+Predicting house *price* = regression. Predicting *spam or not spam* = classification.
 
-**6. What is a feature and a target?**
-Feature = input column (X) used for prediction. Target = output column (y) we want to predict.
+**6. Feature and Target?**
+**Feature = input (X), Target = what we want to predict (y).**
+To predict marks from study hours: hours = feature, marks = target.
 
-**7. What is a dataset? What are training and testing data?**
-A dataset is a collection of records. Training data is used to teach the model; testing data checks how well it works on unseen data.
+**7. Why split data into training and testing?**
+**To check the model on data it has never seen.**
+Like giving a student a new exam paper instead of the same practice paper – otherwise we don't know if it learned or just memorised. Usually 80% train, 20% test.
 
-**8. Why do we split data into train and test? Why 80:20?**
-To check performance on unseen data and avoid fooling ourselves. 80:20 is a common choice – enough data to learn and enough to test.
+**8. What is `random_state`?**
+**It fixes the randomness so we get the same split every time.**
+Like shuffling cards the same way each time – results don't change on every run.
 
-**9. What is `random_state`?**
-A fixed seed so the random split is the same every time we run the code – results become reproducible.
+**9. What is `stratify=y`?**
+**It keeps the same class ratio in train and test.**
+If 30% emails are spam, both train and test will also have ~30% spam – the test stays fair.
 
-**10. What is `stratify=y`?**
-It keeps the same class proportion in train and test sets. Used in classification.
+**10. Overfitting vs Underfitting?**
+**Overfitting = memorised, not understood. Underfitting = didn't learn enough.**
+Overfit student: scores 100 in practice, fails new paper. Underfit student: scores low in both.
 
-**11. What is overfitting and underfitting?**
-Overfitting: model memorises training data, does well on train but badly on test. Underfitting: model is too simple, does badly on both.
+**11. What is Bias and Variance?**
+**Bias = error from being too simple. Variance = error from being too sensitive to training data.**
+High bias → underfitting. High variance → overfitting. We want a balance.
 
-**12. What is feature scaling? Why is it needed?**
-Bringing all features to a similar range. Needed for distance-based and regularized models (KNN, SVM, Ridge, Lasso) so large-valued features don't dominate.
+**12. What is feature scaling and why is it needed?**
+**Bringing all features to a similar range.**
+Area = 5000 and bedrooms = 3 – without scaling, the model thinks area is "bigger" and more important just because the number is large. Needed for KNN, SVM, Ridge, Lasso.
 
-**13. StandardScaler – what does it do?**
-Converts each feature to mean 0 and standard deviation 1: z = (x − mean) / std.
+**13. What does StandardScaler do?**
+**Makes each feature have mean 0 and standard deviation 1: z = (x − mean) / std.**
+It tells "how far is this value from the average", so all features speak the same language.
 
 **14. Why `fit_transform` on train but only `transform` on test?**
-Scaler must learn mean/std only from training data. Using test data for fitting would leak information (data leakage).
+**The scaler should learn only from training data.**
+If it learns from test data too, the model gets a sneak peek of the exam – this is called data leakage.
 
-**15. What is `fit()` and `predict()`?**
-`fit()` trains the model on data. `predict()` uses the trained model to give outputs for new data.
+**15. What do `fit()` and `predict()` do?**
+**`fit()` = train/learn, `predict()` = give answers for new data.**
 
-**16. Libraries used and why?**
-pandas – load and handle data; numpy – math on arrays; matplotlib – graphs; scikit-learn – ML models, splitting and metrics.
+**16. Which libraries did you use and why?**
+**pandas – load and handle the table; numpy – maths; matplotlib – graphs; scikit-learn – ready ML models and metrics.**
 
-**17. What is a CSV file?**
-Comma Separated Values – a plain text table where each row is a record and columns are separated by commas.
+**17. What is a hyperparameter?**
+**A setting we choose before training; the model doesn't learn it.**
+Like choosing oven temperature before baking – e.g. K in KNN, alpha in Ridge, max_depth in a tree.
 
-**18. What is `df.head()`, `df.info()`, `isnull().sum()`?**
-head() shows first 5 rows; info() shows columns, data types and non-null counts; isnull().sum() counts missing values per column.
+**18. What is a model's "error"?**
+**Difference between actual value and predicted value.**
+Actual marks 60, predicted 55 → error = 5.
 
-**19. What is a hyperparameter?**
-A setting chosen before training, not learned from data – e.g. K in KNN, alpha in Ridge, max_depth in a tree.
+**19. What is `df.head()`, `df.info()`, `isnull().sum()`?**
+**First 5 rows; column names and types; count of missing values in each column.**
+Basic check of the data before using it.
 
-**20. What is a model's bias and variance?**
-Bias = error from too-simple assumptions. Variance = error from being too sensitive to training data.
+**20. What is a CSV file?**
+**A simple table saved as text, values separated by commas.** Opens in Excel too.
 
 ---
 
 ## Part B – Practical-wise
 
 ### PR1 – Correlation and Regression
-1. **What is correlation?** It measures strength and direction of the linear relationship between two variables.
-2. **Range of Pearson r?** −1 to +1. +1 perfect positive, −1 perfect negative, 0 no linear relation.
-3. **Correlation vs Regression?** Correlation only measures relationship; regression predicts one variable from another.
-4. **Does correlation mean causation?** No. Two things moving together doesn't mean one causes the other.
-5. **What correlation did you get?** About 0.81 between study hours and score – strong positive.
+1. **What is correlation?**
+**It tells how strongly two things move together and in which direction.**
+More study hours → more marks = positive correlation.
+2. **What is the range of r?**
+**−1 to +1.** +1 = move perfectly together, −1 = perfectly opposite, 0 = no straight-line relation.
+3. **Correlation vs Regression?**
+**Correlation only says "they are related"; regression gives an equation to predict.**
+4. **Does correlation mean causation?**
+**No.** Ice-cream sales and swimming both rise in summer, but one doesn't cause the other – heat causes both.
+5. **What did you get?**
+**r ≈ 0.81 between study hours and score – a strong positive relation.**
 
 ### PR2 – Simple Linear Regression
-1. **Equation?** Y = b₀ + b₁X (b₀ intercept, b₁ slope).
-2. **What is slope?** Change in marks for 1 extra hour of study.
-3. **What is intercept?** Predicted marks when hours = 0.
-4. **How is the best line found?** Least Squares – minimise sum of squared errors.
-5. **Limitations?** One feature only, assumes linear relation, sensitive to outliers.
+1. **What is it?**
+**Drawing the best straight line through data to predict one value from another.**
+2. **Equation?**
+**Y = b₀ + b₁X.** b₁ (slope) = how much marks increase per extra hour; b₀ (intercept) = marks at 0 hours.
+3. **How is the best line chosen?**
+**Least Squares – the line with the smallest total squared error.**
+We square errors so positive and negative errors don't cancel out and big mistakes count more.
+4. **Example?**
+**If Marks = 20 + 8 × Hours, then 5 hours → 60 marks.**
+5. **Limitations?**
+**Only one input, assumes a straight-line relation, outliers can pull the line.**
 
 ### PR3 – Multiple Linear Regression
-1. **Difference from simple LR?** Uses two or more input features.
-2. **Equation?** Y = b₀ + b₁X₁ + b₂X₂ + … + bₙXₙ.
-3. **Meaning of a coefficient?** Change in price for 1 unit change in that feature, keeping others constant.
-4. **What is multicollinearity?** When input features are highly correlated with each other; makes coefficients unstable.
-5. **Your R² was low (~0.46). Why?** Only 3 features were used; price depends on many other factors too.
+1. **How is it different from simple LR?**
+**Uses many inputs instead of one.**
+House price depends on area, bedrooms, bathrooms – not just one thing.
+2. **Equation?**
+**Y = b₀ + b₁X₁ + b₂X₂ + …**
+3. **What does a coefficient mean?**
+**How much the price changes when that feature increases by 1, keeping others the same.**
+4. **What is multicollinearity?**
+**When input features are strongly related to each other** (e.g. area and number of rooms). The model gets confused about which one deserves credit.
+5. **Why was your R² low (~0.46)?**
+**We used only 3 features; real price also depends on location, furnishing, etc.**
 
 ### PR4 – Polynomial Regression
-1. **What is it?** Regression that fits a curve using powers of X (X², X³ …).
-2. **Is it linear or non-linear?** Non-linear in X but linear in coefficients, so LinearRegression is used after PolynomialFeatures.
-3. **What does degree mean?** Highest power of X; controls curve complexity.
-4. **Risk of high degree?** Overfitting.
-5. **Which did better in your output?** Almost the same – data is nearly linear, so degree 2 gave no big improvement.
+1. **What is it?**
+**Fitting a curve instead of a straight line.**
+Salary may grow faster with more years – a curve fits better than a line.
+2. **How does it make a curve?**
+**By adding X², X³ … as new features, then using normal linear regression.**
+3. **What is degree?**
+**Highest power of X – higher degree = more bendy curve.**
+4. **Danger of high degree?**
+**Overfitting – the curve wiggles through every point, including noise.**
+5. **Result?**
+**Both were almost equal – this data is nearly straight, so the curve gave no real gain.**
 
 ### PR5 – Overfitting, Underfitting, Bias–Variance
-1. **Underfitting sign?** High train and high test error.
-2. **Overfitting sign?** Very low train error, high test error.
-3. **Bias–variance tradeoff?** Increasing complexity lowers bias but raises variance; best model balances both.
-4. **How to reduce overfitting?** More data, regularization, simpler model, cross-validation.
-5. **Why synthetic data?** We know the true pattern, so it's easy to see under/overfitting.
+1. **How do you spot underfitting?**
+**Training error and testing error are both high** – model is too simple (degree 1 on curved data).
+2. **How do you spot overfitting?**
+**Training error is very low but testing error is high** – it memorised the training points.
+3. **What is the bias–variance tradeoff?**
+**Making the model more complex reduces bias but increases variance; the best model is in the middle.**
+Like studying: too little = don't know concepts; only mugging up = fail new questions.
+4. **How to reduce overfitting?**
+**More data, simpler model, regularization (Ridge/Lasso), cross-validation.**
+5. **Why synthetic data?**
+**We know the true pattern, so it's easy to see which model under/overfits.**
 
 ### PR6 – Ridge Regression
-1. **What is Ridge?** Linear regression with L2 penalty (α Σb²) added to the cost.
-2. **Effect of L2?** Shrinks coefficients towards zero, but not exactly zero.
-3. **What is alpha?** Strength of regularization. α = 0 → normal linear regression; large α → more shrinkage.
-4. **Why scale features before Ridge?** Penalty should affect all coefficients fairly.
-5. **When to use Ridge?** When features are correlated (multicollinearity).
+1. **What is Ridge?**
+**Linear regression with a penalty on large coefficients (L2).**
+2. **Why penalise coefficients?**
+**Very large coefficients mean the model is over-reacting to some features → overfitting. Penalty keeps them small and stable.**
+3. **What is L2?**
+**Penalty = α × sum of squares of coefficients.** Shrinks them towards zero but never exactly zero.
+4. **What is alpha?**
+**How strong the penalty is.** α = 0 → plain linear regression; very large α → everything shrinks too much → underfit.
+5. **When to use Ridge?**
+**When features are correlated, e.g. area, bedrooms and bathrooms all rise together.**
 
 ### PR7 – Lasso vs Ridge
-1. **What is Lasso?** Linear regression with L1 penalty (α Σ|b|).
-2. **Main advantage?** Feature selection – it can make coefficients exactly zero.
-3. **Which feature was removed?** Newspaper – coefficient became 0.
-4. **Ridge vs Lasso in one line?** Ridge shrinks, Lasso shrinks and selects.
-5. **Full form of LASSO?** Least Absolute Shrinkage and Selection Operator.
+1. **What is Lasso?**
+**Linear regression with L1 penalty (α × sum of absolute coefficients).**
+2. **Main benefit?**
+**It can make useless features' coefficients exactly 0 – automatic feature selection.**
+3. **What happened in your output?**
+**Newspaper got coefficient 0 – newspaper ads barely affect sales, so Lasso dropped it.**
+4. **Ridge vs Lasso in one line?**
+**Ridge shrinks all features; Lasso shrinks and can remove some.**
+5. **Full form?**
+**Least Absolute Shrinkage and Selection Operator.**
 
 ### PR8 – Regression Metrics
-1. **MSE?** Average of squared errors; penalises big errors.
-2. **MAE?** Average of absolute errors; easy to interpret.
-3. **RMSE?** √MSE; same unit as target.
-4. **R²?** Fraction of variation explained; closer to 1 is better.
-5. **Why Adjusted R²?** R² always increases with more features; Adjusted R² penalises useless features.
+1. **What is MAE?**
+**Average of how wrong we are (ignoring sign).** MAE = 4 → predictions are off by about 4 marks on average.
+2. **What is MSE?**
+**Average of squared errors – big mistakes are punished much more.**
+3. **What is RMSE?**
+**√MSE – brings the error back to the original unit (marks, ₹).**
+4. **What is R²?**
+**How much of the ups and downs in the target the model explains.** R² = 0.90 → model explains 90% of the variation.
+5. **Why Adjusted R²?**
+**R² increases even if we add useless features; Adjusted R² penalises them, so it's fair for comparing models.**
 
 ### PR9 – KNN
-1. **What is KNN?** Classifies a point by majority vote of its K nearest neighbours.
-2. **Why called lazy learner?** No training phase; it just stores data and computes at prediction time.
-3. **Distance used?** Euclidean distance.
-4. **How to choose K?** Try values; small K → noisy, large K → over-smooth. Odd K avoids ties.
-5. **Why scaling is important here?** KNN is distance-based; unscaled big features dominate.
+1. **What is KNN?**
+**A new point gets the class that most of its K nearest neighbours have.**
+"Tell me who your friends are, and I'll tell you who you are."
+2. **Why is it called a lazy learner?**
+**It doesn't learn anything at training time – it just remembers the data and does all work at prediction time.**
+3. **How is "nearest" measured?**
+**Euclidean distance – straight-line distance between two points.**
+4. **How to choose K?**
+**Too small → affected by noise; too large → ignores local pattern. Usually odd K (like 5) to avoid ties.**
+5. **Why scaling is important?**
+**KNN depends on distance; a feature with big numbers would dominate the distance.**
 
 ### PR10 – Linear SVM
-1. **What is SVM?** Finds the best hyperplane separating classes with maximum margin.
-2. **Support vectors?** Points closest to the hyperplane; they decide its position.
-3. **Margin?** Distance between hyperplane and nearest points; SVM maximises it.
-4. **What is C?** Trade-off between wide margin and misclassification (soft margin).
-5. **Why SVM for text?** Works well with high-dimensional data like word counts.
+1. **What is SVM?**
+**It draws the best line (hyperplane) that separates two classes with the widest gap.**
+Like a road between two villages – make the road as wide as possible.
+2. **What is margin?**
+**The width of that gap; SVM maximises it so new points are classified safely.**
+3. **What are support vectors?**
+**The points closest to the line – they alone decide where the line goes.**
+4. **What is C?**
+**Controls strictness: high C = few mistakes allowed (narrow margin), low C = some mistakes allowed (wider margin).**
+5. **Why SVM for spam?**
+**Emails have thousands of word-count features; SVM works well in such high dimensions.**
 
 ### PR11 – Classification Metrics
-1. **Confusion matrix?** Table of actual vs predicted classes (TP, TN, FP, FN).
-2. **Precision?** TP / (TP + FP) – of predicted positives, how many are correct.
-3. **Recall?** TP / (TP + FN) – of actual positives, how many were caught.
-4. **F1-score?** Harmonic mean of precision and recall.
-5. **Why not only accuracy?** On imbalanced data accuracy can be high even if the minority class is missed.
+1. **What is a confusion matrix?**
+**A table of actual vs predicted classes showing where the model got confused.**
+TP = spam caught, TN = normal mail passed, FP = normal mail wrongly marked spam, FN = spam that slipped through.
+2. **Precision?**
+**Out of everything we called spam, how much really was spam.** TP / (TP + FP).
+3. **Recall?**
+**Out of all actual spam, how much we caught.** TP / (TP + FN).
+4. **F1-score?**
+**One score that balances precision and recall (harmonic mean).**
+5. **Why not just accuracy?**
+**If 95% emails are normal, a model that says "never spam" gets 95% accuracy but is useless.**
 
 ### PR12 – Decision Tree
-1. **What is a decision tree?** Tree of if–else questions on features; leaves give the class.
-2. **Gini impurity?** 1 − Σpᵢ²; 0 means pure node. Split with lowest Gini is chosen.
-3. **Entropy / Information gain?** Another split criterion; choose split with highest information gain.
-4. **Need for scaling?** No – trees split on thresholds, scale doesn't matter.
-5. **Why 100% accuracy?** Very small dataset (13 test rows) and income alone separates classes – not proof of a great model.
+1. **What is a decision tree?**
+**A flowchart of yes/no questions that ends in an answer.**
+"Income > 50k? → Yes → will buy." Just like how we make decisions.
+2. **How does it choose the question to ask?**
+**It picks the split that makes the groups most pure (least mixed) – measured by Gini.**
+3. **What is Gini impurity?**
+**How mixed a group is: 0 = all same class (pure), higher = more mixed.** Gini = 1 − Σpᵢ².
+4. **Does it need scaling?**
+**No – it only compares values with a threshold, so units don't matter.**
+5. **Why 100% accuracy?**
+**Tiny dataset (13 test rows) and income alone separates the classes – easy data, not a magic model.**
 
 ### PR13 – Pruning
-1. **What is pruning?** Removing unnecessary branches to reduce overfitting.
-2. **Pre vs post pruning?** Pre stops growth early (max_depth, min_samples_leaf); post grows full tree then cuts.
-3. **max_depth = 3?** Tree can have at most 3 levels.
-4. **min_samples_leaf = 5?** Every leaf must have at least 5 samples.
-5. **How rules were extracted?** `export_text()` – each root-to-leaf path is an IF–THEN rule.
+1. **What is pruning?**
+**Cutting unnecessary branches of a tree to stop overfitting.**
+Like trimming a plant so it grows healthy.
+2. **Pre-pruning vs post-pruning?**
+**Pre = stop the tree from growing too big; post = grow fully, then cut weak branches.**
+3. **What do max_depth = 3 and min_samples_leaf = 5 mean?**
+**At most 3 levels of questions; every final box must have at least 5 samples.**
+4. **How did you get rules?**
+**`export_text()` – each path from top to bottom becomes an IF–THEN rule.**
+e.g. IF income ≤ 53500 THEN No, ELSE Yes.
+5. **Does pruning always increase accuracy?**
+**No – it mainly makes the tree simpler and better for new data.**
 
 ### PR14 – K-Means
-1. **What is K-Means?** Unsupervised algorithm that groups data into K clusters around centroids.
-2. **Steps?** Choose K → init centroids → assign points → update centroids → repeat till stable.
-3. **How to choose K?** Elbow method (WCSS vs K).
-4. **What is a centroid?** Mean point of a cluster.
-5. **Why no train/test split?** It's unsupervised – there is no target to test against.
+1. **What is K-Means?**
+**Groups similar data points into K clusters without any labels.**
+Like a shop grouping customers by income and spending to target offers.
+2. **How does it work?**
+**Pick K centres → put each point in the nearest centre's group → move centres to the middle of their group → repeat till centres stop moving.**
+3. **What is a centroid?**
+**The centre (average point) of a cluster.**
+4. **How to choose K?**
+**Elbow method – plot error vs K and pick where the curve bends like an elbow.**
+5. **Why no train/test split?**
+**It's unsupervised – there is no correct answer column to test against.**
 
 ### PR15 – Bagging and Random Forest
-1. **Ensemble learning?** Combining many models for a better prediction.
-2. **Bagging?** Train many trees on bootstrap samples, take majority vote; reduces variance.
-3. **Bootstrap sample?** Random sample with replacement from the training data.
-4. **Random Forest vs Bagging?** RF also picks random features at each split, so trees are less similar.
-5. **Why RF better than one tree?** Averaging many trees reduces overfitting and gives stable results.
+1. **What is ensemble learning?**
+**Combining many models to get a better answer than one model.**
+Asking 100 people instead of 1 – the majority is usually right.
+2. **What is Bagging?**
+**Train many trees on different random samples of data, then take majority vote.**
+3. **What is a bootstrap sample?**
+**A random sample taken with replacement – some rows repeat, some are left out.**
+4. **Random Forest vs Bagging?**
+**Random Forest also gives each tree a random set of features at each split, so the trees are more different from each other.**
+5. **Why is Random Forest better than one tree?**
+**One tree can overfit; many different trees voting together cancel out each other's mistakes.**
