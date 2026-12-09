@@ -1,0 +1,52 @@
+# PR11 - Evaluation of Classification Models (Confusion Matrix, Precision, Recall, F1)
+# Dataset: https://www.kaggle.com/datasets/mzeeshan786/iris-dataset
+
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.metrics import (accuracy_score, precision_score, recall_score, f1_score,
+                             classification_report, confusion_matrix, ConfusionMatrixDisplay)
+
+# Load Dataset
+df = pd.read_csv("IRIS.csv")
+print(df.head())
+print("Dataset Shape:", df.shape)
+
+# Features and Target
+X = df[['sepal_length', 'sepal_width', 'petal_length', 'petal_width']]
+y = df['species']
+
+# Split Dataset
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2,
+                                                    random_state=42, stratify=y)
+
+# Feature Scaling
+scaler = StandardScaler()
+X_train_scaled = scaler.fit_transform(X_train)
+X_test_scaled = scaler.transform(X_test)
+
+# Train Classifier
+knn_model = KNeighborsClassifier(n_neighbors=5)
+knn_model.fit(X_train_scaled, y_train)
+y_pred = knn_model.predict(X_test_scaled)
+
+# Metrics
+print("Accuracy:", accuracy_score(y_test, y_pred) * 100)
+print("Precision:", precision_score(y_test, y_pred, average='weighted'))
+print("Recall:", recall_score(y_test, y_pred, average='weighted'))
+print("F1-score:", f1_score(y_test, y_pred, average='weighted'))
+
+# Per-class Metrics
+print("Classification Report:")
+print(classification_report(y_test, y_pred))
+
+# Confusion Matrix
+cm = confusion_matrix(y_test, y_pred)
+print("Confusion Matrix:")
+print(cm)
+display = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=knn_model.classes_)
+display.plot()
+plt.title("KNN Classification - Iris Dataset")
+plt.show()
